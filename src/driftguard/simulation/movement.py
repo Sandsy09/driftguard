@@ -28,5 +28,8 @@ class MovementIntent:
 def move_player(
     player_state: PlayerState, movement_intent: MovementIntent, speed: float, delta_time: float
 ) -> None:
-    player_state.x_position += speed * delta_time * movement_intent.normalised_direction[0]
-    player_state.y_position += speed * delta_time * movement_intent.normalised_direction[1]
+    travel_distance = speed * delta_time
+    normalised_x, normalised_y = movement_intent.normalised_direction
+
+    player_state.x_position += travel_distance * normalised_x
+    player_state.y_position += travel_distance * normalised_y
